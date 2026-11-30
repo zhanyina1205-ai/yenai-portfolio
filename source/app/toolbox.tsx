@@ -28,12 +28,20 @@ const tools = [
     image: "/toolbox-visuals/motion-library.svg", alt: "粉色场记板和叠放的镜头卡片，卡片上绘有播放按钮与运动曲线",
     href: "https://zhanyina1205-ai.github.io/zyn-motion-library/", cta: "打开镜头库",
   },
+  {
+    id: "06", kind: "review", label: "FOR MY NEXT VIDEO",
+    title: "短视频复盘室", english: "Review & grow.",
+    description: "从后台截图里，看懂表现，找到下一条的改进方向。",
+    tags: "截图识别 / 数据复盘 / 运营周报",
+    image: "/toolbox-visuals/video-review.svg", alt: "粉色视频卡片与柱状数据看板，放大镜中有一个核对标记",
+    href: "https://zhanyina1205-ai.github.io/short-video-review-studio/", cta: "打开内容工作台",
+  },
 ];
 
 export function Toolbox() {
   return <section className="toolbox-section tools-playground" id="tools" aria-labelledby="tools-title">
     <h2 className="sr-only" id="tools-title">我的小工具</h2>
-    <div className="tools-playground-intro"><p>从日常记录到选题、素材收藏和动效参考，我常用的小工具。</p><span>点击插画，打开工具或下载安装包</span></div>
+    <div className="tools-playground-intro"><p>从日常记录到选题、素材收藏、动效参考和内容复盘，我常用的小工具。</p><span>点击插画，打开工具或下载安装包</span></div>
     <div className="tool-portals">{tools.map(tool => <a className={`tool-portal tool-portal-${tool.kind}`} key={tool.id} href={tool.href} download={tool.download} target={tool.download ? undefined : "_blank"} rel={tool.download ? undefined : "noopener noreferrer"} aria-label={`${tool.title}：${tool.cta}${tool.download ? "（DMG 安装包）" : "（新窗口）"}`}>
       <div className="tool-portal-top"><span>{tool.id} / {tool.label}</span><span aria-hidden="true">✳</span></div>
       <div className="tool-portal-art"><span className="tool-portal-script" aria-hidden="true">{tool.english}</span><img src={assetPath(tool.image)} alt={tool.alt} width={1280} height={1280}/></div>
