@@ -36,12 +36,28 @@ const tools = [
     image: "/toolbox-visuals/video-review.svg", alt: "粉色视频卡片与柱状数据看板，放大镜中有一个核对标记",
     href: "https://zhanyina1205-ai.github.io/short-video-review-studio/", cta: "打开内容工作台",
   },
+  {
+    id: "07", kind: "planner", label: "FOR MY CONTENT DAYS",
+    title: "IP 内容排期台", english: "Make room for your stories.",
+    description: "把想做的内容排进日历，从选题一路推进到发布。",
+    tags: "内容日历 / 制作看板 / 发布清单",
+    image: "/toolbox-visuals/content-planner.svg", alt: "粉色立式日历与黑色内容卡片，日历上标记着计划和完成勾选",
+    href: assetPath("/content-planner/"), cta: "打开内容排期台",
+  },
+  {
+    id: "08", kind: "ideas", label: "FOR MY LITTLE SPARKS",
+    title: "IP 灵感脚本库", english: "A place for every spark.",
+    description: "收好选题、金句和故事，让灵感长成下一条脚本。",
+    tags: "灵感收藏 / 标签检索 / 脚本整理",
+    image: "/toolbox-visuals/idea-library.svg", alt: "粉色索引盒里装着灵感卡片，旁边是一支黑色钢笔和闪光星星",
+    href: assetPath("/idea-library/"), cta: "打开灵感脚本库",
+  },
 ];
 
 export function Toolbox() {
   return <section className="toolbox-section tools-playground" id="tools" aria-labelledby="tools-title">
     <h2 className="sr-only" id="tools-title">我的小工具</h2>
-    <div className="tools-playground-intro"><p>从日常记录到选题、素材收藏、动效参考和内容复盘，我常用的小工具。</p><span>点击插画，打开工具或下载安装包</span></div>
+    <div className="tools-playground-intro"><p>从灵感收藏、脚本整理到排期发布和内容复盘，我常用的小工具。</p><span>点击插画，打开工具或下载安装包</span></div>
     <div className="tool-portals">{tools.map(tool => <a className={`tool-portal tool-portal-${tool.kind}`} key={tool.id} href={tool.href} download={tool.download} target={tool.download ? undefined : "_blank"} rel={tool.download ? undefined : "noopener noreferrer"} aria-label={`${tool.title}：${tool.cta}${tool.download ? "（DMG 安装包）" : "（新窗口）"}`}>
       <div className="tool-portal-top"><span>{tool.id} / {tool.label}</span><span aria-hidden="true">✳</span></div>
       <div className="tool-portal-art"><span className="tool-portal-script" aria-hidden="true">{tool.english}</span><img src={assetPath(tool.image)} alt={tool.alt} width={1280} height={1280}/></div>
